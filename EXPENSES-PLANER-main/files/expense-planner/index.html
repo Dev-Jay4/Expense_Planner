@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expense Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg class="brand-mark" viewBox="0 0 36 36" role="img" aria-label="Expense Planner logo">
+    <path class="mark-page" d="M9 5.5h13l5 5v18a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-21a2 2 0 0 1 2-2Z" />
+    <path class="mark-fold" d="M22 5.5v5h5" />
+    <path class="mark-line" d="M11 15h8M11 19h11M11 23h5" />
+    <circle class="mark-dot" cx="24.5" cy="24.5" r="4.5" />
+  </svg>
+  <strong>Expense Planner</strong>
+  <nav><a href="#overview" class="on">Overview</a><a href="#transactions">Transactions</a></nav>
+  <button class="btn theme-toggle" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to Savings Mode">
+    <span class="theme-name">Bank Mode</span><span class="theme-track" aria-hidden="true"><span></span></span>
+  </button>
+  <button class="btn" id="settingsBtn">Settings</button>
+  <button class="btn primary" id="addBtn" title="Shortcut: N"></button>
+</header>
+<main>
+  <section id="overview">
+    <div class="bar">
+      <select id="range" aria-label="Date range"><option value="week">This week</option><option value="month" selected>This month</option><option value="last">Last month</option><option value="custom">Custom</option></select>
+      <span id="custom" hidden><input type="date" id="from" aria-label="From"> <input type="date" id="to" aria-label="To"></span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="panel"><h2>Cash flow, 6 months</h2><div id="chart"></div><p class="legend"><i class="in"></i>Income <i class="out"></i>Expenses</p></div>
+      <div class="panel"><h2 id="catTitle">Spending by category</h2><div id="cats"></div></div>
+    </div>
+  </section>
+  <section class="panel" id="transactions">
+    <h2>Transactions</h2>
+    <div class="bar">
+      <input type="search" id="search" placeholder="Search" aria-label="Search transactions">
+      <select id="catFilter" class="pill" aria-label="Category"></select>
+      <div class="seg" id="types"><button data-t="all" aria-pressed="true">All</button><button data-t="income" aria-pressed="false">Income</button><button data-t="expense" aria-pressed="false">Expense</button></div>
+      <button class="btn" id="csvBtn">Export CSV</button>
+    </div>
+    <table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table>
+    <div id="empty" hidden><p>No transactions match this view.</p><button class="btn" id="emptyAdd">Add transaction</button></div>
+  </section>
+  <footer>Team leader: Markie Evan Conjares. Members: Ehjay Canada, Alexandrite Trajano, Francisco Jr Martinez.</footer>
+</main>
+
+<dialog id="addDlg"><form id="addForm">
+  <h2>Add transaction</h2>
+  <label>Type<select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+  <label>Amount<input name="amount" type="number" min="0.01" step="0.01" required autofocus></label>
+  <label>Description<input name="description" maxlength="80" required pattern=".*\S.*"></label>
+  <label>Category<select name="category"></select></label>
+  <label>Payment method<select name="method"><option>Cash</option><option>E-wallet</option><option>Debit card</option><option>Credit card</option><option>Bank transfer</option></select></label>
+  <label>Date<input name="date" type="date" required></label>
+  <label>Note (optional)<input name="note" maxlength="200"></label>
+  <div class="actions"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save transaction</button></div>
+</form></dialog>
+
+<dialog id="setDlg"><form id="setForm">
+  <h2>Settings</h2>
+  <label>Currency<select name="currency"><option value="₱">₱ PHP</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="¥">¥ JPY</option></select></label>
+  <label>Monthly budget<input name="budget" type="number" min="1" step="0.01" required></label>
+  <h3>Category limits (blank for none)</h3><div id="limits"></div>
+  <h3>Data</h3>
+  <div class="actions start"><button type="button" class="btn" id="jsonBtn">Back up JSON</button><button type="button" class="btn" id="importBtn">Import JSON</button><button type="button" class="btn danger" id="clearBtn">Clear transactions</button></div>
+  <input type="file" id="file" accept=".json" hidden>
+  <div class="actions"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save settings</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
